@@ -1,11 +1,11 @@
 name: 'QFlow: Build, Scan & Push DocumentServer to ECR'
 
 on:
-  # Build and scan on master branch pushes (no ECR push)
+  # Build and scan on main branch pushes (no ECR push)
   # Build, scan, and push to ECR on version tags
   push:
     branches:
-      - master
+      - main
     tags:
       - '*'
     paths-ignore:
@@ -76,7 +76,7 @@ jobs:
             echo "🚀 Manual build with ECR push: $IMAGE_TAG"
           else
             # Master branch or other - build only
-            IMAGE_TAG="master-${GITHUB_SHA::8}"
+            IMAGE_TAG="main-${GITHUB_SHA::8}"
             SHOULD_PUSH="false"
             echo "🔍 Build and scan only (no push): $IMAGE_TAG"
           fi

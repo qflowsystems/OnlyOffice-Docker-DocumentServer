@@ -36,7 +36,7 @@ The workflow automatically builds and pushes to ECR:
 
 | Trigger | Action |
 |---------|--------|
-| Push to `master` | Build and scan only (no push) |
+| Push to `main` | Build and scan only (no push) |
 | Push a tag (e.g., `v9.2.1`) | Build, scan, push to ECR, sign |
 | Manual dispatch | Build with optional ECR push |
 
